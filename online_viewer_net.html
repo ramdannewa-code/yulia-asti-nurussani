@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #FFC0CB;
+            /* Background Pink */
+            color: #4A4A4A;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            text-align: center;
+            display: none;
+            /* Sembunyikan semua slide di awal */
+            animation: fadeIn 0.8s ease-in-out;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Tampilkan slide aktif */
+        .slide-container.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1.25rem;
+            white-space: pre-line;
+            /* Agar baris baru (\n) otomatis terdeteksi */
+        }
+
+        /* Style untuk Input PIN */
+        .pin-input {
+            padding: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            text-align: center;
+            border: 2px solid #FF69B4;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            width: 160px;
+            letter-spacing: 3px;
+        }
+
+        /* Style Tombol */
+        .btn-next {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #FF69B4;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-next:hover {
+            background-color: #FF1493;
+            transform: scale(1.05);
+        }
+
+        .error-msg {
+            color: #D8000C;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slide-container active" id="slide1">
+        <img src="https://cdn.phototourl.com/free/2026-06-18-253cbbe5-33fd-4b9b-81a9-81e14a53b37a.jpg" alt="Foto Slide 1">
+        <p>Masukkan tanggal ulang tahun kamu untuk lanjut:</p>
+        <input type="password" id="pinInput" class="pin-input" placeholder="••••••" maxlength="6">
+        <div class="error-msg" id="errorMsg">PIN salah, coba ingat-ingat lagi ya.. 🥺</div>
+        <button class="btn-next" onclick="checkPin()">Next</button>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <p>maaf kalo aku nyakitin kamu,
+            maaf kalo aku jahat tapi aku ga pernah pergi gara gara perempuan lain,
+            aku cuma takut kamu hidup menderita sama aku
+            tapi aku juga janji bakal balik lagi kalo kamu masih sendiri dan hidup aku udah baik baik aja</p>
+        <button class="btn-next" onclick="nextSlide(3)">Next</button>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <p>selamat ulang tahun yaa
+            sekali lagi aku minta maaf
+            hidup dengan sehat manusia favorit ku🥺</p>
+        <button class="btn-next" onclick="nextSlide(4)">Next</button>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <img src="https://cdn.phototourl.com/free/2026-06-18-5e22c03e-4967-4e74-9a67-30bb08f9fcae.jpg" alt="Foto Slide 4">
+        <p>selamat ulang tahun cantik 😇</p>
+    </div>
+
+    <script>
+        // Fungsi untuk validasi PIN
+        function checkPin() {
+            const input = document.getElementById('pinInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (input === "060601") {
+                errorMsg.style.display = "none";
+                nextSlide(2);
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // Fungsi untuk pindah slide
+        function nextSlide(slideNumber) {
+            const slides = document.querySelectorAll('.slide-container');
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            const targetSlide = document.getElementById('slide' + slideNumber);
+            if (targetSlide) {
+                targetSlide.classList.add('active');
+            }
+        }
+    </script>
+</body>
+
+</html>
